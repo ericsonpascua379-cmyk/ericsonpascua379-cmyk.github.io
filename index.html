@@ -1,95 +1,195 @@
+
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
+<meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>MLBB Championship</title>
+<title>MLBB Arena Championship</title>
 
 <style>
-body {
-  margin: 0;
-  background: #0b1020;
-  color: white;
-  font-family: Arial;
-  text-align: center;
+*{box-sizing:border-box}
+
+body{
+ margin:0;
+ background:#090e1c;
+ color:white;
+ font-family:Arial,sans-serif;
 }
 
-header {
-  padding: 25px;
-  background: #151d35;
-  color: cyan;
-  font-size: 24px;
-  font-weight: bold;
+header{
+ background:#121a30;
+ padding:20px;
+ text-align:center;
+ color:#00e5ff;
+ font-size:24px;
+ font-weight:bold;
 }
 
-.hero {
-  padding: 70px 20px;
-  background: linear-gradient(#172b50, #0b1020);
+.hero{
+ padding:80px 20px;
+ text-align:center;
+ background:radial-gradient(circle,#203e70,#090e1c);
 }
 
-h1 { font-size: 35px; }
-
-.prize {
-  color: gold;
-  font-size: 45px;
-  font-weight: bold;
+.hero h1{
+ font-size:clamp(30px,8vw,65px);
+ margin:10px 0;
 }
 
-button {
-  background: cyan;
-  border: none;
-  padding: 15px 25px;
-  border-radius: 10px;
-  font-weight: bold;
+.hero p{
+ color:#b4c3df;
 }
 
-section { padding: 30px 15px; }
+.prize{
+ color:gold;
+ font-size:45px;
+ font-weight:bold;
+ margin:20px 0;
+}
 
-.card {
-  background: #18213a;
-  padding: 25px;
-  margin: 10px;
-  border-radius: 15px;
+button{
+ border:none;
+ border-radius:10px;
+ background:#00e5ff;
+ padding:15px 25px;
+ color:#07101c;
+ font-weight:bold;
+ cursor:pointer;
+ font-size:15px;
+}
+
+section{
+ max-width:900px;
+ margin:auto;
+ padding:35px 20px;
+}
+
+h2{
+ color:#00e5ff;
+}
+
+.cards{
+ display:grid;
+ grid-template-columns:
+ repeat(auto-fit,minmax(200px,1fr));
+ gap:15px;
+}
+
+.card{
+ background:#151f35;
+ padding:25px;
+ border-radius:15px;
+ border:1px solid #293b5d;
+ text-align:center;
+}
+
+.icon{
+ font-size:45px;
+ margin-bottom:10px;
+}
+
+.status{
+ color:#ffd166;
+}
+
+footer{
+ text-align:center;
+ padding:30px;
+ color:#8391aa;
+ font-size:13px;
 }
 </style>
 </head>
 
 <body>
 
-<header>MLBB ARENA</header>
+<header>⚔ MLBB ARENA</header>
 
 <div class="hero">
-  <h1>MLBB CHAMPIONSHIP</h1>
-  <p>Battle • Dominate • Become a Champion</p>
+ <p>SEASON 1 • TOURNAMENT</p>
+ <h1>MLBB ARENA<br>CHAMPIONSHIP</h1>
+ <p>Battle. Dominate. Become a Champion.</p>
 
-  <p>PRIZE POOL</p>
-  <div class="prize">₱10,000</div>
+ <p>DEMO PRIZE POOL</p>
+ <div class="prize">₱10,000</div>
 
-  <br>
-  <button onclick="alert('Registration coming soon!')">
-    REGISTER NOW
-  </button>
+ <button onclick="registerTeam()">
+  REGISTER YOUR TEAM
+ </button>
 </div>
 
 <section>
-  <h2>🏆 PARTICIPATING TEAMS</h2>
-  <div class="card">🐺 Team Alpha</div>
-  <div class="card">🐉 Team Inferno</div>
-  <div class="card">🦅 Team Nova</div>
-  <div class="card">👻 Team Phantom</div>
+ <h2>🏆 Tournament Information</h2>
+
+ <div class="cards">
+  <div class="card">
+   <div class="icon">👥</div>
+   <h3>5 Players</h3>
+   <p>Per team</p>
+  </div>
+
+  <div class="card">
+   <div class="icon">🎮</div>
+   <h3>Custom Lobby</h3>
+   <p>Online Tournament</p>
+  </div>
+
+  <div class="card">
+   <div class="icon">⚔️</div>
+   <h3>BO3</h3>
+   <p>Best of Three</p>
+  </div>
+
+  <div class="card">
+   <div class="icon">📋</div>
+   <h3>Registration</h3>
+   <p class="status">Open</p>
+  </div>
+ </div>
 </section>
 
 <section>
-  <h2>📅 MATCH SCHEDULE</h2>
-  <div class="card">
-    Team Alpha vs Team Nova
-    <p>January 10 • 7:00 PM • BO3</p>
-  </div>
+ <h2>🔥 Participating Teams</h2>
+
+ <div class="cards">
+  <div class="card">🐺<h3>Team Alpha</h3></div>
+  <div class="card">🐉<h3>Team Inferno</h3></div>
+  <div class="card">🦅<h3>Team Nova</h3></div>
+  <div class="card">👻<h3>Team Phantom</h3></div>
+ </div>
+
+ <p style="color:#8391aa">
+ Sample teams only. Subject to admin approval.
+ </p>
+</section>
+
+<section>
+ <h2>📜 Tournament Rules</h2>
+ <div class="card">
+  <p>Respect all players.</p>
+  <p>No cheating or exploits.</p>
+  <p>Follow the official tournament schedule.</p>
+  <p>Admin decisions follow the tournament rules.</p>
+ </div>
 </section>
 
 <footer>
-  <p>MLBB Arena Championship 2026</p>
-  <p>Fan-made tournament website</p>
+ MLBB Arena Championship
+ <p>Fan-made website. Not affiliated with MOONTON.</p>
 </footer>
+
+<script>
+const registrationLink = "PASTE_GOOGLE_FORM_LINK_HERE";
+
+function registerTeam(){
+ if(registrationLink === "PASTE_GOOGLE_FORM_LINK_HERE"){
+  alert("Registration form is not yet connected.");
+  return;
+ }
+
+ window.open(registrationLink,"_blank");
+}
+</script>
 
 </body>
 </html>
